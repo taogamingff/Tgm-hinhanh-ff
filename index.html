@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <title>Hình ảnh | Táo Gaming VN</title>
+  <style>
+    @font-face{
+      font-family:"GFF-Latin-Bold";
+      src:
+        url("https://dl.dir.freefiremobile.com/common/web_event/common/fonts/website/GFFLatinW05-Bold.woff2") format("woff2"),
+        url("https://dl.dir.freefiremobile.com/common/web_event/common/fonts/website/GFFLatinW05-Bold.woff") format("woff");
+      font-display:swap;
+    }
+    :root{--orange:#ff7417;--orange2:#ff9b35;--bg:#0c0d10;--panel:#15171c;--muted:#9a9da6;--line:rgba(255,255,255,.09)}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(ellipse at 50% -15%,rgba(255,112,20,.19),transparent 45%),linear-gradient(135deg,#090a0d,#111318 55%,#0b0c0f);font-family:"GFF-Latin-Bold",Arial,sans-serif}
+    button,input{font:inherit}
+    .topline{height:4px;background:linear-gradient(90deg,#ff4b08,#ffb13b,#ff4b08)}
+    header{max-width:1280px;margin:auto;padding:27px 22px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .mark{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#ff9b36,#ed4a0b);box-shadow:0 8px 26px #ff650b35;font-size:21px}
+    .brand small{display:block;color:#aeb0b7;font-size:10px;letter-spacing:1.5px;margin-top:3px}
+    .brand strong{font-size:15px;letter-spacing:.4px}
+    .tag{font-size:10px;color:#ffb06b;border:1px solid #ff8b353d;border-radius:30px;padding:8px 11px;background:#ff74170d;white-space:nowrap}
+    main{max-width:1280px;margin:auto;padding:8px 22px 55px}
+    .hero{padding:31px 27px 27px;border:1px solid #ffffff12;border-radius:20px;background:linear-gradient(115deg,#1b1d22eF,#14161bd9);position:relative;overflow:hidden;box-shadow:0 18px 55px #0005}
+    .hero:after{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-145px;border-radius:50%;background:#ff74172b;filter:blur(12px);pointer-events:none}
+    .eyebrow{font-size:10px;letter-spacing:2px;color:var(--orange2);margin-bottom:10px}
+    h1{font-size:clamp(28px,5vw,43px);margin:0 0 10px;letter-spacing:.5px}
+    .desc{font-family:Arial,sans-serif;font-size:13px;color:#b7bac2;margin:0;line-height:1.65}
+    .notice{display:inline-flex;align-items:center;gap:8px;margin-top:19px;padding:10px 13px;border-radius:9px;background:#ff8a1712;border:1px solid #ff8a1733;color:#ffc18b;font-family:Arial,sans-serif;font-size:12px}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:23px 0 17px;flex-wrap:wrap}
+    .count{font-size:13px;color:#d8d9de}.count b{color:#ff9b45}
+    .actions{display:flex;gap:9px;flex-wrap:wrap}
+    .btn{border:1px solid var(--line);background:#1b1e24;color:#fff;padding:10px 14px;border-radius:9px;cursor:pointer;font-size:11px;transition:.2s}
+    .btn:hover{border-color:#ff812e88;transform:translateY(-1px)}
+    .btn.primary{background:linear-gradient(135deg,#ff8c2b,#f0520b);border:0;box-shadow:0 6px 18px #ff6a1d25}
+    .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:15px}
+    .item{background:linear-gradient(160deg,#1a1c21,#121418);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.22s;min-width:0}
+    .item:hover{transform:translateY(-3px);border-color:#ff842e70;box-shadow:0 12px 30px #0005}
+    .preview{height:190px;background:repeating-conic-gradient(#202228 0% 25%,#191b20 0% 50%) 50%/18px 18px;display:flex;align-items:center;justify-content:center;padding:12px;cursor:zoom-in}
+    .preview img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 8px 14px #0008)}
+    .info{padding:12px}
+    .name{font-size:13px;margin:0 0 11px;color:#f4f4f5}
+    .meta{font:10px Arial,sans-serif;color:#888d98;margin-top:-5px;margin-bottom:12px}
+    .download{width:100%;padding:10px;border:0;border-radius:8px;color:#fff;background:linear-gradient(100deg,#f15b13,#ff8b2c);cursor:pointer;font-size:11px}
+    .download:hover{filter:brightness(1.12)}
+    .empty{grid-column:1/-1;text-align:center;padding:55px 15px;border:1px dashed #ffffff25;border-radius:14px;color:#aeb1ba;font:13px Arial,sans-serif;line-height:1.8}
+    .empty b{display:block;color:#fff;font:17px "GFF-Latin-Bold",Arial,sans-serif;margin-bottom:8px}
+    .status{font:11px Arial,sans-serif;color:#8f939d;margin-top:18px;text-align:center}
+    footer{text-align:center;color:#686d77;font:10px Arial,sans-serif;padding:20px;border-top:1px solid #ffffff0d;letter-spacing:.5px}
+    .modal{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;padding:22px;z-index:10}
+    .modal.open{display:flex}.modal img{max-width:min(94vw,1100px);max-height:85vh;object-fit:contain}
+    .close{position:absolute;top:18px;right:20px;border:1px solid #ffffff44;background:#202228;color:white;border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer}
+    #fileInput{display:none}
+    @media(max-width:600px){header{padding:19px 15px}.tag{display:none}main{padding:5px 14px 38px}.hero{padding:24px 18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.preview{height:145px}.info{padding:10px}.name{font-size:11px}.download{font-size:10px;padding:9px}.toolbar{margin-top:18px}}
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="brand"><div class="mark">T</div><div><strong>TÁO GAMING VN</strong><small>FREE FIRE IMAGE CENTER</small></div></div>
+    <div class="tag">✦ THƯ VIỆN HÌNH ẢNH</div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">TGM • IMAGE COLLECTION</div>
+      <h1>Hình ảnh</h1>
+      <p class="desc">Thư viện hình ảnh Free Fire được tổng hợp trong một giao diện xem ảnh trực quan.</p>
+      <div class="notice">ⓘ Lưu ý: Hình ảnh chỉ xem tham khảo.</div>
+    </section>
+    <div class="toolbar">
+      <div class="count">TỔNG SỐ HÌNH ẢNH: <b id="total">ĐANG TẢI...</b></div>
+      <div class="actions">
+        <button class="btn" id="chooseBtn">＋ Chọn tệp ZIP</button>
+        <button class="btn" id="reloadBtn">↻ Tải lại thư viện</button>
+      </div>
+      <input id="fileInput" type="file" accept=".zip,application/zip">
+    </div>
+    <section class="grid" id="gallery">
+      <div class="empty"><b>ĐANG TẢI THƯ VIỆN...</b>Vui lòng chờ trong giây lát.</div>
+    </section>
+    <div class="status" id="status">Đang kết nối dữ liệu hình ảnh...</div>
+  </main>
+  <footer>© TÁO GAMING VN • HÌNH ẢNH FREE FIRE • FOR REFERENCE ONLY</footer>
+  <div class="modal" id="modal" role="dialog" aria-modal="true"><button class="close" id="closeModal" aria-label="Đóng">×</button><img id="modalImage" alt="Xem hình ảnh phóng to"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script>
+    const ZIP_URL = "./tgm-images.zip";
+    const gallery = document.getElementById("gallery");
+    const total = document.getElementById("total");
+    const statusEl = document.getElementById("status");
+    const fileInput = document.getElementById("fileInput");
+    let imageUrls = [];
+
+    function clearImages(){
+      imageUrls.forEach(url => URL.revokeObjectURL(url));
+      imageUrls = [];
+    }
+    function showEmpty(title, detail){
+      gallery.innerHTML = `<div class="empty"><b>${title}</b>${detail}</div>`;
+      total.textContent = "0";
+    }
+    function isImage(name){
+      return /\.(png|jpe?g|webp|gif|bmp)$/i.test(name);
+    }
+    async function loadZip(file){
+      if(!window.JSZip){
+        showEmpty("KHÔNG TẢI ĐƯỢC THƯ VIỆN ZIP","Kiểm tra kết nối Internet rồi tải lại trang.");
+        statusEl.textContent = "Không thể tải bộ giải nén ZIP.";
+        return;
+      }
+      clearImages();
+      gallery.innerHTML = '<div class="empty"><b>ĐANG XỬ LÝ TỆP ZIP...</b>Hệ thống đang đọc danh sách hình ảnh.</div>';
+      statusEl.textContent = "Đang đọc: " + file.name;
+      try{
+        const zip = await JSZip.loadAsync(file);
+        const entries = Object.values(zip.files)
+          .filter(entry => !entry.dir && isImage(entry.name))
+          .sort((a,b) => a.name.localeCompare(b.name, undefined, {numeric:true, sensitivity:"base"}));
+        if(!entries.length){
+          showEmpty("KHÔNG TÌM THẤY HÌNH ẢNH","Tệp ZIP này không chứa định dạng PNG, JPG, WEBP, GIF hoặc BMP.");
+          statusEl.textContent = "Đã đọc ZIP nhưng không có ảnh phù hợp.";
+          return;
+        }
+        gallery.innerHTML = "";
+        total.textContent = entries.length;
+        for(let i=0;i<entries.length;i++){
+          const entry = entries[i];
+          const blob = await entry.async("blob");
+          const url = URL.createObjectURL(blob);
+          imageUrls.push(url);
+          const displayName = `TGM ẢNH ${i+1}`;
+          const card = document.createElement("article");
+          card.className = "item";
+          const preview = document.createElement("div");
+          preview.className = "preview";
+          const img = document.createElement("img");
+          img.src = url;
+          img.alt = displayName;
+          img.loading = "lazy";
+          preview.appendChild(img);
+          preview.addEventListener("click",()=>openPreview(url,displayName));
+          const info = document.createElement("div");
+          info.className = "info";
+          const name = document.createElement("h2");
+          name.className = "name";
+          name.textContent = displayName;
+          const meta = document.createElement("div");
+          meta.className = "meta";
+          meta.textContent = entry.name.split("/").pop();
+          const download = document.createElement("button");
+          download.className = "download";
+          download.textContent = "↓ TẢI " + displayName;
+          download.addEventListener("click",()=>downloadImage(url,displayName,entry.name));
+          info.append(name,meta,download);
+          card.append(preview,info);
+          gallery.appendChild(card);
+        }
+        statusEl.textContent = `Đã tải thành công ${entries.length} hình ảnh từ tệp ZIP.`;
+      }catch(err){
+        console.error(err);
+        showEmpty("TỆP ZIP KHÔNG HỢP LỆ","Vui lòng chọn lại một tệp ZIP có chứa hình ảnh.");
+        statusEl.textContent = "Không thể đọc tệp ZIP.";
+      }
+    }
+    function downloadImage(url, name, originalPath){
+      const ext = (originalPath.match(/\.(png|jpe?g|webp|gif|bmp)$/i)||[])[0] || ".png";
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name + ext.toLowerCase();
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+    function openPreview(url,name){
+      document.getElementById("modalImage").src = url;
+      document.getElementById("modalImage").alt = name;
+      document.getElementById("modal").classList.add("open");
+    }
+    function closePreview(){document.getElementById("modal").classList.remove("open");}
+    async function loadDefaultZip(){
+      if(!window.JSZip){
+        showEmpty("KHÔNG TẢI ĐƯỢC THƯ VIỆN ZIP","Kiểm tra kết nối Internet rồi thử lại.");
+        statusEl.textContent = "Không tải được JSZip.";
+        return;
+      }
+      statusEl.textContent = "Đang tự động tải tgm-images.zip...";
+      try{
+        const response = await fetch(ZIP_URL, {cache:"no-store"});
+        if(!response.ok) throw new Error("ZIP_NOT_FOUND");
+        const blob = await response.blob();
+        const file = new File([blob],"tgm-images.zip",{type:"application/zip"});
+        await loadZip(file);
+      }catch(error){
+        showEmpty("CHƯA TÌM THẤY TỆP ZIP","Đặt <b>tgm-images.zip</b> cùng thư mục với index.html, hoặc nhấn “Chọn tệp ZIP” để mở tệp trên thiết bị.");
+        statusEl.textContent = "Chưa có ZIP mặc định. Bạn có thể chọn tệp ZIP thủ công.";
+      }
+    }
+    document.getElementById("chooseBtn").addEventListener("click",()=>fileInput.click());
+    fileInput.addEventListener("change",e=>{if(e.target.files[0]) loadZip(e.target.files[0]);});
+    document.getElementById("reloadBtn").addEventListener("click",loadDefaultZip);
+    document.getElementById("closeModal").addEventListener("click",closePreview);
+    document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal") closePreview();});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape") closePreview();});
+    loadDefaultZip();
+  </script>
+</body>
+</html>
